@@ -10,6 +10,18 @@ import { Phone } from 'lucide-react';
 import ZaloIcon from '../../components/common/ZaloIcon';
 import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY } from '../../config/contact';
 import { FadeIn } from '../../components/ui/FadeIn';
+import Breadcrumb from '../../customer/components/Breadcrumb';
+
+const GENDER_LABELS = {
+  MALE: 'Nam',
+  FEMALE: 'Nữ',
+  UNISEX: 'Unisex',
+};
+
+const getGenderFilter = (gender) => {
+  const normalized = String(gender || '').trim().toUpperCase();
+  return GENDER_LABELS[normalized] ? normalized.toLowerCase() : '';
+};
 
 
 export default function ProductDetailPage() {
@@ -222,6 +234,27 @@ export default function ProductDetailPage() {
     (relatedPage + 1) * ITEMS_PER_PAGE
   );
 
+  const breadcrumbItems = useMemo(() => {
+    const items = [
+      { label: 'Trang chủ', to: '/' },
+      { label: 'Sản phẩm', to: '/products' },
+    ];
+
+    const genderKey = getGenderFilter(product?.gender);
+    if (genderKey) {
+      items.push({ label: GENDER_LABELS[String(product.gender).toUpperCase()], to: `/products?gender=${genderKey}` });
+    }
+
+    if (product?.categoryId != null && product?.categoryName) {
+      const categoryParams = new URLSearchParams({ categoryId: String(product.categoryId) });
+      if (genderKey) categoryParams.set('gender', genderKey);
+      items.push({ label: product.categoryName, to: `/products?${categoryParams.toString()}` });
+    }
+
+    items.push({ label: product?.name });
+    return items;
+  }, [product]);
+
   if (loading) {
     return (
       <main className="w-full pt-28 min-h-screen bg-surface-alabaster flex items-center justify-center">
@@ -238,21 +271,15 @@ export default function ProductDetailPage() {
   return (
     <>
       <main className="w-full pt-[92px] sm:pt-[110px] min-h-screen bg-surface-alabaster"><div className="flex flex-col w-full">
-{/*  Breadcrumb Bar  */}
-<div className="w-full bg-surface-pure py-space-sm px-margin-mobile lg:px-margin-desktop shadow-sm">
-<div className="max-w-max-width-content mx-auto flex items-center gap-2 text-body-sm font-body-sm text-text-muted flex-wrap">
-<a className="hover:text-primary transition-colors" href="#">Trang chủ</a>
-<span>/</span>
-<a className="hover:text-primary transition-colors" href="#">Sản phẩm</a>
-<span>/</span>
-<a className="hover:text-primary transition-colors" href="#">Nữ</a>
-<span>/</span>
-<a className="hover:text-primary transition-colors" href="#">Áo Sơ Mi</a>
-<span>/</span>
-<span className="text-text-primary font-headline-sm">{product.name}</span>
-<span className="ml-auto text-label-caps font-label-caps bg-surface-canvas text-text-secondary px-2.5 py-1 rounded-full uppercase tracking-wider">SKU: {currentSku}</span>
-</div>
-</div>
+{/* Breadcrumb Bar */}
+<Breadcrumb
+  items={breadcrumbItems}
+  trailing={(
+    <span className="hidden shrink-0 rounded-full bg-surface-canvas px-2.5 py-1 text-label-caps font-label-caps uppercase tracking-wider text-text-secondary sm:inline-flex">
+      SKU: {currentSku}
+    </span>
+  )}
+/>
 {/*  Main Product Display Area  */}
 <section className="w-full py-space-xl px-margin-mobile lg:px-margin-desktop">
 <div className="max-w-max-width-content mx-auto">
@@ -380,7 +407,7 @@ export default function ProductDetailPage() {
               <div className="grid grid-cols-3 p-4 text-body-md font-body-md bg-surface-canvas/40">
                 <div className="text-text-muted">Giới tính</div>
                 <div className="col-span-2 text-text-primary">
-                  {product.gender === 'male' ? 'Nam' : product.gender === 'female' ? 'Nữ' : 'Unisex'}
+                  {GENDER_LABELS[String(product.gender).toUpperCase()] || product.gender}
                 </div>
               </div>
             )}

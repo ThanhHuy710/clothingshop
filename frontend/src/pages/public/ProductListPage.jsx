@@ -3,9 +3,10 @@ import { FadeIn } from "../../components/ui/FadeIn";
 import MobileFilterSheet from "../../components/layout/MobileFilterSheet";
 import { useCustomerProductStore } from "../../customer/stores/customerProductStore";
 import { useEffect, useState } from "react";
-import { useSearchParams, Link } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { useUIStore } from "../../stores/uiStore";
 import { categoryService, colorService, sizeService } from "../../customer/services/catalogService";
+import Breadcrumb from "../../customer/components/Breadcrumb";
 
 const PRICE_RANGES = [
   { id: 'under_300', label: 'Dưới 300.000₫', min: null, max: 300000 },
@@ -38,6 +39,11 @@ const getPaginationItems = (current, total) => {
 
   items.push(total - 1);
   return items;
+};
+
+const normalizeGender = (value) => {
+  const normalized = String(value || '').trim().toLowerCase();
+  return ['male', 'female', 'unisex'].includes(normalized) ? normalized : '';
 };
 
 export default function ProductListPage() {
@@ -76,7 +82,7 @@ export default function ProductListPage() {
   
   const categoryId = searchParams.get('categoryId');
   const searchName = searchParams.get('name');
-  const gender = searchParams.get('gender');
+  const gender = normalizeGender(searchParams.get('gender'));
   const bestSeller = searchParams.get('bestSeller');
   const colorId = searchParams.get('colorId');
   const sizeId = searchParams.get('sizeId');
@@ -95,7 +101,7 @@ export default function ProductListPage() {
     if (sizeId) params.sizeId = sizeId;
     if (minPrice) params.minPrice = minPrice;
     if (maxPrice) params.maxPrice = maxPrice;
-    if (bestSeller === '1') params.bestSeller = true;
+    if (bestSeller === '1' || bestSeller === 'true') params.bestSeller = true;
     if (sort && sort !== 'newest') params.sort = sort;
     params.page = page;
     params.size = size;
@@ -173,17 +179,13 @@ export default function ProductListPage() {
       />
       <main className="w-full pt-20 min-h-screen bg-surface-alabaster">
         <div className="flex flex-col w-full">
+          <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]} />
           <div 
             className="w-full relative overflow-hidden pt-6 pb-16 lg:pt-8 lg:pb-28 bg-center bg-cover bg-no-repeat"
             style={{ backgroundImage: "url('/images/banner.png')" }}
           >
             <div className="absolute inset-0 bg-surface-alabaster/60 backdrop-blur-[1px]"></div>
             <div className="max-w-max-width-content mx-auto px-margin-mobile lg:px-margin-desktop relative z-10">
-              <nav className="flex items-center gap-2 text-body-md lg:text-body-lg mb-space-sm">
-                <Link className="text-white hover:text-white/80 transition-colors" to="/">Trang chủ</Link>
-                <span className="material-symbols-outlined text-[16px] lg:text-[18px] text-text-muted">chevron_right</span>
-                <span className="text-text-primary font-headline-sm">Sản phẩm</span>
-              </nav>
               <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md mt-10 lg:mt-16">
                 <div>
                   <div className="text-[11px] lg:text-xs font-bold text-accent-terracotta uppercase tracking-[0.2em] mb-3">
@@ -267,7 +269,7 @@ export default function ProductListPage() {
                     <span className="text-text-muted hidden sm:inline">Sắp xếp:</span>
                     <select
                       className="bg-transparent font-headline-sm text-text-primary focus:outline-none cursor-pointer pr-1"
-                      value={sort || (bestSeller === '1' ? 'BEST_SELLER' : 'newest')}
+                      value={sort || (bestSeller === '1' || bestSeller === 'true' ? 'BEST_SELLER' : 'newest')}
                       onChange={(e) => {
                         if (e.target.value === 'BEST_SELLER') {
                            updateParam('sort', null);

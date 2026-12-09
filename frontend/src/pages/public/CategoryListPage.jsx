@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { categoryService } from "../../customer/services/catalogService";
+import Breadcrumb from "../../customer/components/Breadcrumb";
 
 export default function CategoryListPage() {
   const [categories, setCategories] = useState([]);
@@ -27,13 +28,9 @@ export default function CategoryListPage() {
 
   return (
     <main className="w-full pt-20 min-h-screen bg-surface-alabaster">
+      <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: 'Danh mục' }]} />
       <div className="w-full bg-surface-canvas relative overflow-hidden py-space-xl">
         <div className="max-w-max-width-content mx-auto px-margin-mobile lg:px-margin-desktop relative z-10">
-          <nav className="flex items-center gap-2 text-body-sm font-body-sm text-text-muted mb-space-sm">
-            <Link className="hover:text-primary transition-colors" to="/">Trang chủ </Link>
-            <span className="material-symbols-outlined text-[14px]">chevron_right</span>
-            <span className="text-text-primary font-headline-sm">Danh mục</span>
-          </nav>
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md">
             <div>
               <h1 className="font-headline-xl text-headline-xl text-text-primary font-light tracking-tight">
