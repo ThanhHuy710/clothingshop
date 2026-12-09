@@ -177,7 +177,7 @@ export default function ProductListPage() {
         updateParam={updateParam}
         clearAllFilters={clearAllFilters}
       />
-      <main className="w-full pt-20 min-h-screen bg-surface-alabaster">
+      <main className="w-full pt-[92px] sm:pt-[110px] min-h-screen bg-surface-alabaster">
         <div className="flex flex-col w-full">
           <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: 'Sản phẩm' }]} />
           <div 

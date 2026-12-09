@@ -27,7 +27,7 @@ export default function CategoryListPage() {
   }, []);
 
   return (
-    <main className="w-full pt-20 min-h-screen bg-surface-alabaster">
+    <main className="w-full pt-[92px] sm:pt-[110px] min-h-screen bg-surface-alabaster">
       <Breadcrumb items={[{ label: 'Trang chủ', to: '/' }, { label: 'Danh mục' }]} />
       <div className="w-full bg-surface-canvas relative overflow-hidden py-space-xl">
         <div className="max-w-max-width-content mx-auto px-margin-mobile lg:px-margin-desktop relative z-10">
