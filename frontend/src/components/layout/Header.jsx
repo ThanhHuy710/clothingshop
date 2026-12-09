@@ -28,7 +28,7 @@ export default function Header() {
     return "text-body-md font-body-md text-on-surface-variant hover:text-yellow-500 transition-colors duration-200 py-2";
   };
 useEffect(() => {
-    const q = searchParams.get("Name");
+    const q = searchParams.get("name") || searchParams.get("Name");
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (q) setSearchQuery(q);
       }, [searchParams, setSearchQuery]);
@@ -36,7 +36,7 @@ useEffect(() => {
   const handleSearch = (e) => {
     if (e && e.key && e.key !== "Enter") return;
     if (searchQuery.trim()) {
-      navigate("/products?Name=" + encodeURIComponent(searchQuery.trim()) + "&page=0&size=12");
+      navigate("/products?name=" + encodeURIComponent(searchQuery.trim()) + "&page=0&size=12");
     }
   };
 
@@ -158,7 +158,7 @@ useEffect(() => {
               <img
                 alt="Profile"
                 className="w-8 h-8 rounded-full object-cover ring-1 ring-border-subtle shrink-0"
-                src="https://lh3.googleusercontent.com/aida-public/AB6AXuCXnJvEI2Ty988N9ETMyk_DuuXWr9AU0Gu5F_QNlUzD95_H3xNVBbgPX6AAIVSRqiyx0wztY3T4-STBSsA11atZOK3xa_LNyrDVduZpPpTNaAt9to-p24RdPYTkdxKV5Adqj2l82XCG5KSouYkLWcfx8-sxpubUUpX_kVsBrv9YVykrcRsoenvBzOCLeKK3CNI1OPq_Ic7GXFC70UwatFG3uEmJtxoztPhCOrtlw6M4lLP-e1L93j-N"
+                src="/images/logo.png"
               />
               <button
                 type="button"

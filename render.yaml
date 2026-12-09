@@ -45,12 +45,14 @@ services:
   - type: static
     name: webmaymac-frontend
     rootDir: frontend
-    buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    buildCommand: npm ci && npm run build:customer
+    staticPublishPath: dist/customer
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
     envVars:
-      - key: VITE_API_URL
+      - key: VITE_DATA_SOURCE
+        value: mock
+      - key: VITE_API_BASE_URL
         sync: false

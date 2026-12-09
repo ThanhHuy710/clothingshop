@@ -1,9 +1,26 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 
+const COLOR_SWATCHES = {
+  1: '#E9A6B2',
+  2: '#A8C7D8',
+  3: '#E9DCC9',
+  4: '#8B6251',
+  5: '#B8A9C9',
+  6: '#273B59',
+};
+
 export default function ProductCard({ product }) {
   const [imgLoaded, setImgLoaded] = useState(false);
   if (!product) return null;
+
+  const colors = product.colors?.length
+    ? product.colors
+    : [...new Map((product.variants || []).map((variant) => [variant.colorId, {
+      id: variant.colorId,
+      name: variant.colorName,
+      hex: COLOR_SWATCHES[variant.colorId] || '#D1D5DB',
+    }])).values()];
 
   return (
     <div className="group flex flex-col bg-surface-pure rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
@@ -11,13 +28,15 @@ export default function ProductCard({ product }) {
         <Link to={`/products/${product.id}`}>
           <img
             className={`w-full h-full object-cover transition-all duration-700 ease-in-out group-hover:opacity-0 ${imgLoaded ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`} onLoad={() => setImgLoaded(true)}
-            src={product.images?.[0] || 'https://via.placeholder.com/300x400'}
+            src={product.images?.[0] || '/images/pijama/placeholder.svg'}
+            onError={(event) => { event.currentTarget.src = '/images/pijama/placeholder.svg' }}
             alt={product.name}
           />
           {product.images?.[1] && (
             <img
               className="absolute inset-0 w-full h-full object-cover opacity-0 transition-opacity duration-500 ease-in-out group-hover:opacity-100 group-hover:scale-105"
               src={product.images[1]}
+              onError={(event) => { event.currentTarget.src = '/images/pijama/placeholder.svg' }}
               alt={`${product.name} alternate view`}
             />
           )}
@@ -87,7 +106,7 @@ export default function ProductCard({ product }) {
           </div>
           {/* Color Swatches */}
           <div className="flex items-center gap-1 sm:gap-1.5 mt-1.5 sm:mt-2 flex-wrap">
-            {product.colors?.map((color) => (
+            {colors.map((color) => (
               <span
                 key={color.id}
                 className="w-3 h-3 sm:w-3.5 sm:h-3.5 rounded-full shadow-inner border border-border-subtle"

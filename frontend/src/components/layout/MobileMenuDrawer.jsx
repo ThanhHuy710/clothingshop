@@ -43,7 +43,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }) {
   const handleSearch = (e) => {
     if (e && e.key && e.key !== 'Enter') return;
     if (searchQuery.trim()) {
-      navigate('/products?Name=' + encodeURIComponent(searchQuery.trim()) + '&page=0&size=12');
+      navigate('/products?name=' + encodeURIComponent(searchQuery.trim()) + '&page=0&size=12');
       onClose();
     }
   };
@@ -59,7 +59,7 @@ export default function MobileMenuDrawer({ isOpen, onClose }) {
         {/*  Drawer Top Brand Header  */}
         <div className="px-margin-mobile pt-space-lg pb-space-md flex items-center justify-between bg-surface-pure border-b border-border-hairline">
           <Link className="inline-flex items-center" to="/" onClick={onClose}>
-            <img alt="Lumen Atelier logo" className="h-7 w-auto object-contain" src="/images/logo.png" onError={(e) => { e.currentTarget.src = "https://lh3.googleusercontent.com/aida/AEtjO1V-qZHCEBIU0bfESmOII-ABxq5a7ZD43NGwg9wxECJiOqA1XF7rq8Bg66NCw000LBDoRJgAv7XRl3ZWqhY4WQRXlGyb7roguNVwML8F-1zEVoPC2MI8jnUZrF5bRw7FUvxqllo7iVaPfYMrVpuB70WHVNGe6VEmVlAwGjrjnsZodZC6BOs1BK-HsSp8aOQtIw16YlHa69gQ3SMCgZk-ptdPBcq9iTulB3hN88oc-sJZL-wHTi2bLKeXQWY"; }} />
+            <img alt="Lumen Atelier logo" className="h-7 w-auto object-contain" src="/images/logo.png" />
           </Link>
           <button onClick={onClose} aria-label="Đóng menu" className="w-9 h-9 rounded-full bg-surface-canvas flex items-center justify-center text-text-primary hover:text-accent-terracotta hover:bg-surface-container-high transition-all active:scale-95 focus:outline-none" type="button">
             <span className="material-symbols-outlined text-[20px]">close</span>

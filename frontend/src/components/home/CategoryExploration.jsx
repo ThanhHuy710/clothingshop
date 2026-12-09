@@ -1,7 +1,7 @@
  import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { FadeIn } from "../ui/FadeIn";
-import { categoryService } from "../../services/categoryService";
+import { categoryService } from "../../customer/services/catalogService";
 
 export default function CategoryExploration() {
   const [categories, setCategories] = useState([]);
@@ -91,7 +91,7 @@ export default function CategoryExploration() {
               {visibleCategories.map((cat, idx) => (
                 <FadeIn key={cat.id} delay={idx * 50}><Link key={cat.id} className="group/card flex flex-col bg-surface-pure rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" to={`/products?categoryId=${cat.id}`}>
                   <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-canvas">
-                    <img className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" alt={cat.name} src={cat.image || cat.imageUrl || "https://placehold.co/400x500/eee/999?text=Category"} />
+                    <img className="w-full h-full object-cover group-hover/card:scale-105 transition-transform duration-500" alt={cat.name} src={cat.imageUrl || "/images/pijama/placeholder.svg"} onError={(event) => { event.currentTarget.src = "/images/pijama/placeholder.svg" }} />
                   </div>
                   <div className="p-3.5 flex flex-col justify-between flex-grow">
                     <div>

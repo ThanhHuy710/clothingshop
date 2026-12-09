@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { categoryService } from "../../services/categoryService";
+import { categoryService } from "../../customer/services/catalogService";
 
 export default function CategoryListPage() {
   const [categories, setCategories] = useState([]);
@@ -63,7 +63,7 @@ export default function CategoryListPage() {
             {categories.map(cat => (
               <Link key={cat.id} className="group flex flex-col bg-surface-pure rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300" to={`/products?categoryId=${cat.id}`}>
                 <div className="relative w-full aspect-[4/5] overflow-hidden bg-surface-canvas">
-                  <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={cat.name} src={cat.image || cat.imageUrl || "https://placehold.co/400x500/eee/999?text=Category"} />
+                  <img className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" alt={cat.name} src={cat.imageUrl || "/images/pijama/placeholder.svg"} onError={(event) => { event.currentTarget.src = "/images/pijama/placeholder.svg" }} />
                 </div>
                 <div className="p-3.5 flex flex-col justify-between flex-grow">
                   <div>

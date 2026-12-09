@@ -3,8 +3,9 @@ import { useParams } from 'react-router-dom';
 import ProductGallery from '../../components/product/ProductGallery';
 import ColorSelector from '../../components/product/ColorSelector';
 import SizeSelector from '../../components/product/SizeSelector';
-import { productService, colorService } from '../../services/productService';
+import { productService, colorService } from '../../customer/services/catalogService';
 import ProductCard from '../../components/product/ProductCard';
+import NotFoundPage from './NotFoundPage';
 import { Phone } from 'lucide-react';
 import ZaloIcon from '../../components/common/ZaloIcon';
 import { CONTACT_LINKS, CONTACT_PHONE_DISPLAY } from '../../config/contact';
@@ -15,7 +16,6 @@ export default function ProductDetailPage() {
   const { id } = useParams();
   const [product, setProduct] = useState(null);
   const [loading, setLoading] = useState(true);
-  // eslint-disable-next-line no-unused-vars
   const [error, setError] = useState(false);
   const [allColors, setAllColors] = useState([]);
   const [selectedColor, setSelectedColor] = useState(null);
@@ -202,7 +202,7 @@ export default function ProductDetailPage() {
     if (product.images && product.images.length > 0) {
       return product.images;
     }
-    return ['https://via.placeholder.com/600x800?text=No+Image'];
+    return ['/images/pijama/placeholder.svg'];
   }, [product]);
 
   const ITEMS_PER_PAGE = 4;
@@ -228,6 +228,10 @@ export default function ProductDetailPage() {
         <div className="text-xl text-gray-500">Đang tải thông tin sản phẩm...</div>
       </main>
     );
+  }
+
+  if (error || !product) {
+    return <NotFoundPage />;
   }
 
 

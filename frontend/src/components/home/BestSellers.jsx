@@ -1,6 +1,6 @@
  import { useState, useEffect } from 'react';
 import ProductCard from '../product/ProductCard';
-import { productService } from '../../services/productService';
+import { productService } from '../../customer/services/catalogService';
 import { Link } from 'react-router-dom';
 import { FadeIn } from '../ui/FadeIn';
 

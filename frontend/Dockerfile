@@ -15,12 +15,14 @@ RUN npm ci || npm install
 # Copy source code
 COPY . .
 
-# Pass backend API URL at build time (e.g. --build-arg VITE_API_URL=https://your-backend.onrender.com/api)
-ARG VITE_API_URL
-ENV VITE_API_URL=${VITE_API_URL}
+# Pass Customer data source/API URL at build time.
+ARG VITE_DATA_SOURCE=mock
+ARG VITE_API_BASE_URL
+ENV VITE_DATA_SOURCE=${VITE_DATA_SOURCE}
+ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
 
 # Build production bundle to /app/dist
-RUN npm run build
+RUN npm run build:customer
 
 # ------------------------------------------------------------------------------
 # Stage 2: Serve with lightweight Nginx Alpine
@@ -32,7 +34,7 @@ WORKDIR /usr/share/nginx/html
 RUN rm -rf ./*
 
 # Copy built frontend assets
-COPY --from=builder /app/dist .
+COPY --from=builder /app/dist/customer .
 
 # Copy nginx template (Render assigns dynamic PORT, nginx will substitute it via envsubst)
 COPY nginx.conf /etc/nginx/templates/default.conf.template

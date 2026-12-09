@@ -1,12 +1,11 @@
 import ProductCard from "../../components/product/ProductCard";
 import { FadeIn } from "../../components/ui/FadeIn";
 import MobileFilterSheet from "../../components/layout/MobileFilterSheet";
-import { useProductStore } from "../../stores/productStore";
+import { useCustomerProductStore } from "../../customer/stores/customerProductStore";
 import { useEffect, useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import { useUIStore } from "../../stores/uiStore";
-import { categoryService } from "../../services/categoryService";
-import { colorService, sizeService } from "../../services/productService";
+import { categoryService, colorService, sizeService } from "../../customer/services/catalogService";
 
 const PRICE_RANGES = [
   { id: 'under_300', label: 'Dưới 300.000₫', min: null, max: 300000 },
@@ -44,7 +43,7 @@ const getPaginationItems = (current, total) => {
 export default function ProductListPage() {
   const setFilterSheetOpen = useUIStore((state) => state.setFilterSheetOpen);
   const isFilterSheetOpen = useUIStore((state) => state.isFilterSheetOpen);
-  const { products, fetchProducts, isLoading, totalPages, currentPage } = useProductStore();
+  const { products, fetchProducts, isLoading, totalPages, currentPage } = useCustomerProductStore();
   const [searchParams, setSearchParams] = useSearchParams();
   
   const [categories, setCategories] = useState([]);

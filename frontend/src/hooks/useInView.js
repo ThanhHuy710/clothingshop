@@ -3,18 +3,19 @@
 export function useInView(options = { threshold: 0.1, triggerOnce: true }) {
   const [isInView, setIsInView] = useState(false);
   const ref = useRef(null);
+  const { threshold = 0.1, triggerOnce = true } = options;
 
   useEffect(() => {
     const observer = new IntersectionObserver(([entry]) => {
       if (entry.isIntersecting) {
         setIsInView(true);
-        if (options.triggerOnce && ref.current) {
+        if (triggerOnce && ref.current) {
           observer.unobserve(ref.current);
         }
-      } else if (!options.triggerOnce) {
+      } else if (!triggerOnce) {
         setIsInView(false);
       }
-    }, options);
+    }, { threshold });
 
     const currentRef = ref.current;
     if (currentRef) {
@@ -26,7 +27,7 @@ export function useInView(options = { threshold: 0.1, triggerOnce: true }) {
         observer.unobserve(currentRef);
       }
     };
-  }, [options.threshold, options.triggerOnce]); // exhaustive-deps warning can be ignored or fixed by destructuring options
+  }, [threshold, triggerOnce]);
 
   return { ref, isInView };
 }

@@ -9,7 +9,7 @@ export default function HeroSection() {
           data-alt="Editorial lookbook photograph of an elegant East Asian couple in Hanoi posing outdoors in minimal natural linen and fluid silk tailoring, soft morning sunlight casting long architectural shadows, neutral beige and terracotta palette, cinematic modern high-fashion aesthetic, 35mm film grain"
           style={{
             backgroundImage:
-              "url('../../../public/images/banner.png')"
+              "url('/images/banner.png')"
           }}
         ></div>
         <div className="absolute inset-0 bg-gradient-to-t from-primary/85 via-primary/45 to-primary/30"></div>

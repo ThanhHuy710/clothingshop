@@ -76,8 +76,8 @@ export default function AdminProductForm({ initialData, isEdit }) {
       .replace(/[\u0300-\u036f]/g, '')
       .replace(/đ/g, 'd').replace(/Đ/g, 'D')
       .replace(/\s+/g, '-')
-      .replace(/[^\w\-]+/g, '')
-      .replace(/\-\-+/g, '-')
+      .replace(/[^\w-]+/g, '')
+      .replace(/--+/g, '-')
       .replace(/^-+/, '')
       .replace(/-+$/, '');
   };
@@ -202,7 +202,7 @@ export default function AdminProductForm({ initialData, isEdit }) {
       if (!window.confirm('Bạn có chắc muốn xóa ảnh này? Thao tác này sẽ xóa ngay lập tức trên máy chủ.')) return;
       try {
         await productService.deleteImage(initialData.id, removed.id);
-      } catch (err) {
+      } catch {
         toast.error('C� l?i x?y ra');
         return;
       }
@@ -221,7 +221,7 @@ export default function AdminProductForm({ initialData, isEdit }) {
     if (target.id) {
       try {
         await productService.setPrimaryImage(initialData.id, target.id);
-      } catch (err) {
+      } catch {
         toast.error('C� l?i x?y ra');
         return;
       }
